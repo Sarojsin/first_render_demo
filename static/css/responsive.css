@@ -1,0 +1,134 @@
+/* static/css/responsive.css */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 10px;
+    }
+    
+    .header {
+        padding: 30px 20px;
+    }
+    
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .header p {
+        font-size: 1em;
+    }
+    
+    .form-container {
+        padding: 25px 20px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .submit-btn {
+        width: 100%;
+        padding: 16px;
+        font-size: 16px;
+    }
+    
+    .prediction-price {
+        font-size: 2.2em;
+    }
+    
+    .features-list {
+        padding: 20px 15px;
+    }
+    
+    .feature-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+    
+    .form-container {
+        padding: 20px 15px;
+    }
+    
+    .prediction-price {
+        font-size: 1.8em;
+    }
+    
+    .result {
+        padding: 20px 15px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+    }
+    
+    .container {
+        background: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .form-control {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+    }
+    
+    .form-control:focus {
+        border-color: var(--primary-color);
+        background: #4a5568;
+    }
+    
+    label {
+        color: #e2e8f0;
+    }
+    
+    .features-list {
+        background: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .feature-label {
+        color: #cbd5e0;
+    }
+    
+    .feature-value {
+        color: #90cdf4;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white !important;
+        padding: 0;
+    }
+    
+    .container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+    
+    .header {
+        background: #f8f9fa !important;
+        color: black !important;
+    }
+    
+    .submit-btn {
+        display: none;
+    }
+}

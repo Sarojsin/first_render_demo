@@ -1,0 +1,205 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Price Predictor - AI-Powered Price Estimation</title>
+    
+    <!-- Static CSS Files -->
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/responsive.css') }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💻 Laptop Price Predictor</h1>
+            <p>Get AI-powered price estimation for your laptop configuration in seconds</p>
+        </div>
+        
+        <div class="form-container">
+            <form method="post" action="/predict">
+                <div class="form-grid">
+                    <!-- Brand -->
+                    <div class="form-group">
+                        <label for="brand">Brand</label>
+                        <select id="brand" name="brand" class="form-control" required>
+                            <option value="">Select Brand</option>
+                            <option value="Dell">Dell</option>
+                            <option value="HP">HP</option>
+                            <option value="Lenovo">Lenovo</option>
+                            <option value="Apple">Apple</option>
+                            <option value="Asus">Asus</option>
+                            <option value="Acer">Acer</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Processor -->
+                    <div class="form-group">
+                        <label for="processor">Processor</label>
+                        <select id="processor" name="processor" class="form-control" required>
+                            <option value="">Select Processor</option>
+                            <option value="i3">Intel Core i3</option>
+                            <option value="i5">Intel Core i5</option>
+                            <option value="i7">Intel Core i7</option>
+                            <option value="i9">Intel Core i9</option>
+                            <option value="Ryzen5">AMD Ryzen 5</option>
+                            <option value="Ryzen7">AMD Ryzen 7</option>
+                        </select>
+                    </div>
+                    
+                    <!-- RAM -->
+                    <div class="form-group">
+                        <label for="ram_gb">RAM (GB)</label>
+                        <select id="ram_gb" name="ram_gb" class="form-control" required>
+                            <option value="">Select RAM</option>
+                            <option value="4">4 GB</option>
+                            <option value="8">8 GB</option>
+                            <option value="16">16 GB</option>
+                            <option value="32">32 GB</option>
+                            <option value="64">64 GB</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Storage -->
+                    <div class="form-group">
+                        <label for="storage_gb">Storage (GB)</label>
+                        <select id="storage_gb" name="storage_gb" class="form-control" required>
+                            <option value="">Select Storage</option>
+                            <option value="256">256 GB</option>
+                            <option value="512">512 GB</option>
+                            <option value="1024">1 TB</option>
+                            <option value="2048">2 TB</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Storage Type -->
+                    <div class="form-group">
+                        <label for="storage_type">Storage Type</label>
+                        <select id="storage_type" name="storage_type" class="form-control" required>
+                            <option value="">Select Storage Type</option>
+                            <option value="HDD">HDD</option>
+                            <option value="SSD">SSD</option>
+                            <option value="NVMe">NVMe SSD</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Graphics -->
+                    <div class="form-group">
+                        <label for="graphics">Graphics Card</label>
+                        <select id="graphics" name="graphics" class="form-control" required>
+                            <option value="">Select Graphics</option>
+                            <option value="Integrated">Integrated</option>
+                            <option value="GTX1650">GTX 1650</option>
+                            <option value="RTX3050">RTX 3050</option>
+                            <option value="RTX4060">RTX 4060</option>
+                            <option value="RTX4080">RTX 4080</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Screen Size -->
+                    <div class="form-group">
+                        <label for="screen_size">Screen Size (inches)</label>
+                        <input type="number" id="screen_size" name="screen_size" 
+                               class="form-control" min="13" max="18" step="0.1" 
+                               placeholder="e.g., 15.6" required>
+                    </div>
+                    
+                    <!-- Condition -->
+                    <div class="form-group">
+                        <label for="condition">Condition</label>
+                        <select id="condition" name="condition" class="form-control" required>
+                            <option value="">Select Condition</option>
+                            <option value="New">New</option>
+                            <option value="Refurbished">Refurbished</option>
+                            <option value="Used">Used</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label for="age_years">Age (years)</label>
+                        <input type="number" id="age_years" name="age_years" 
+                               class="form-control" min="0" max="10" 
+                               placeholder="e.g., 2" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    🚀 Predict Price
+                </button>
+            </form>
+            
+            <!-- Loading Indicator -->
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Analyzing your configuration and predicting price...</p>
+            </div>
+            
+            <!-- Results Section -->
+            {% if prediction %}
+            <div class="result success" style="display: block;">
+                <h3>🎯 Predicted Laptop Price</h3>
+                <div class="prediction-price">{{ prediction }}</div>
+                <p>Based on your configuration:</p>
+                <div class="features-list">
+                    {% if input_data %}
+                    <div class="feature-item">
+                        <span class="feature-label">Brand:</span>
+                        <span class="feature-value">{{ input_data.brand }}</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Processor:</span>
+                        <span class="feature-value">{{ input_data.processor }}</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">RAM:</span>
+                        <span class="feature-value">{{ input_data.ram_gb }} GB</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Storage:</span>
+                        <span class="feature-value">{{ input_data.storage_gb }} GB {{ input_data.storage_type }}</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Graphics:</span>
+                        <span class="feature-value">{{ input_data.graphics }}</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Screen Size:</span>
+                        <span class="feature-value">{{ input_data.screen_size }}"</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Condition:</span>
+                        <span class="feature-value">{{ input_data.condition }}</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Age:</span>
+                        <span class="feature-value">{{ input_data.age_years }} years</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="price-breakdown">
+                    <h4>💡 Price Insights</h4>
+                    <p>This estimate considers current market trends, brand value, specifications, and device condition.</p>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if error %}
+            <div class="result error" style="display: block;">
+                <h3>❌ Error</h3>
+                <p>{{ error }}</p>
+                <p>Please try again or check your input values.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Static JavaScript File -->
+    <script src="{{ url_for('static', path='js/script.js') }}"></script>
+</body>
+</html>
